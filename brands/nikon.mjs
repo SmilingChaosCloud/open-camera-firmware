@@ -307,9 +307,10 @@ export function run(cmd, args, opts = {}) {
       console.log(`encrypt: ${a1} -> ${a2} (${out.length} bytes, Gen 2)`);
       return;
     }
-    const out = xorTransform(raw);
+    const isN1Plain = isDecryptedContainer(raw) && parseContainer(raw).modules.some((m) => /^ax/i.test(m.name));
+    const out = isN1Plain ? n1XorTransform(raw) : xorTransform(raw);
     fs.writeFileSync(a2, out);
-    console.log(`encrypt: ${a1} -> ${a2} (${out.length} bytes)`);
+    console.log(`encrypt: ${a1} -> ${a2} (${out.length} bytes${isN1Plain ? ', Nikon 1' : ''})`);
     return;
   }
   if (cmd === 'unpack') {
