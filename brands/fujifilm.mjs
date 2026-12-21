@@ -252,20 +252,32 @@ export function decompressMethod4(source, byteMask = 0) {
 }
 
 export function recompressMethod4(originalStream, replacement) {
-  const { compression } = decompressMethod4(originalStream, 0);
+  const { data: origDecoded, compression } = decompressMethod4(originalStream, 0);
   if (replacement.length !== compression.unpackedSize) {
     throw new Error(`Replacement size ${replacement.length} != original unpacked size ${compression.unpackedSize}`);
   }
 
-  const chunks = [Buffer.from(originalStream.subarray(0, 20))];
+  // Exact bit-for-bit fast path when replacement is unmodified
+  if (replacement.equals(origDecoded)) {
+    return Buffer.from(originalStream.subarray(0, compression.packedSize));
+  }
+
+  const pageSize = compression.pageSize; // 0x4000
+
+  // Parse original stream into atomic ops, splitting at original 0x4000 page boundaries
+  const ops = [];
   let cursor = 20;
   let written = 0;
-
+  let firstDirtyOp = -1;
   while (cursor < compression.packedSize) {
+    const startPage = Math.floor(cursor / pageSize);
     const token = originalStream[cursor++];
     if (token < 0x80) {
       const count = token;
-      chunks.push(Buffer.from([token]), replacement.subarray(written, written + count));
+      const origSlice = originalStream.subarray(cursor, cursor + count);
+      const replSlice = replacement.subarray(written, written + count);
+      if (firstDirtyOp === -1 && !origSlice.equals(replSlice)) firstDirtyOp = ops.length;
+      ops.push({ kind: 'lit', data: replSlice, origEnd: cursor + count, startPage });
       cursor += count;
       written += count;
     } else {
@@ -280,17 +292,104 @@ export function recompressMethod4(originalStream, replacement) {
         }
       }
       if (stillMatches) {
-        chunks.push(Buffer.from([token, second]));
+        ops.push({ kind: 'match', cmd: token, sec: second, count, data: replacement.subarray(written, written + count), origEnd: cursor, startPage });
       } else {
-        chunks.push(Buffer.from([count]), replacement.subarray(written, written + count));
+        if (firstDirtyOp === -1) firstDirtyOp = ops.length;
+        ops.push({ kind: 'lit', data: replacement.subarray(written, written + count), origEnd: cursor, startPage });
       }
       written += count;
     }
   }
 
+  // Copy all untouched pages before firstDirtyOp verbatim (100% bit-for-bit identical!)
+  const dirtyPage = ops[firstDirtyOp].startPage;
+  const prefixEnd = dirtyPage === 0 ? 20 : dirtyPage * pageSize;
+  const chunks = [Buffer.from(originalStream.subarray(0, prefixEnd))];
+  let curLen = prefixEnd;
+
+  // Keep only ops from dirtyPage onward
+  const tailOps = [];
+  for (const op of ops) {
+    if (op.startPage >= dirtyPage) tailOps.push(op);
+  }
+
+  // Helper: flatten at least `need` raw bytes from the front of tailOps[idx..]
+  function pullLitBytes(idx, need) {
+    const parts = [];
+    let got = 0;
+    while (got < need && idx < tailOps.length) {
+      const cur = tailOps[idx];
+      if (cur.data.length <= need - got) {
+        parts.push(cur.data);
+        got += cur.data.length;
+        idx++;
+      } else {
+        const take = need - got;
+        parts.push(cur.data.subarray(0, take));
+        tailOps[idx] = { kind: 'lit', data: cur.data.subarray(take) };
+        got += take;
+      }
+    }
+    return { bytes: Buffer.concat(parts), nextIdx: idx };
+  }
+
+  // Pack tailOps strictly inside 0x4000-byte input pages (ZERO crossings, NO 1-byte gap)
+  let i = 0;
+  while (i < tailOps.length) {
+    const rem = pageSize - (curLen % pageSize);
+    const op = tailOps[i];
+
+    // Never allow a token to leave exactly 1 orphan byte before a 0x4000 page boundary
+    if (op.kind === 'match') {
+      if (rem >= 4 || rem === 2) {
+        chunks.push(Buffer.from([op.cmd, op.sec]));
+        curLen += 2;
+        i++;
+        continue;
+      }
+      // rem === 3: emit 2 bytes as literal (3 bytes total -> rem === 0)
+      const { bytes, nextIdx } = pullLitBytes(i, 2);
+      chunks.push(Buffer.from([bytes.length]), bytes);
+      curLen += 1 + bytes.length;
+      i = nextIdx;
+      continue;
+    }
+
+    // op.kind === 'lit'
+    const avail = op.data.length;
+    const maxLit = Math.min(127, avail);
+
+    if (rem === 2) {
+      const { bytes, nextIdx } = pullLitBytes(i, 1);
+      chunks.push(Buffer.from([bytes.length]), bytes);
+      curLen += 1 + bytes.length;
+      i = nextIdx;
+      continue;
+    }
+
+    if (rem === 3) {
+      const hasMore = avail >= 2 || i + 1 < tailOps.length;
+      const { bytes, nextIdx } = pullLitBytes(i, hasMore ? 2 : 1);
+      chunks.push(Buffer.from([bytes.length]), bytes);
+      curLen += 1 + bytes.length;
+      i = nextIdx;
+      continue;
+    }
+
+    // rem >= 4
+    let take = Math.min(maxLit, rem - 1);
+    if (rem - (1 + take) === 1) {
+      take -= 1;
+    }
+    const { bytes, nextIdx } = pullLitBytes(i, take);
+    chunks.push(Buffer.from([bytes.length]), bytes);
+    curLen += 1 + bytes.length;
+    i = nextIdx;
+  }
+
   const out = Buffer.concat(chunks);
   out.writeUInt32LE(out.length >>> 0, 4);
-  out.writeUInt32LE(Math.ceil(out.length / 0x4000) >>> 0, 8);
+  out.writeUInt32LE(Math.ceil(out.length / pageSize) >>> 0, 8);
   return out;
 }
 
@@ -326,12 +425,17 @@ export function computeType6Sums(datBuf) {
     ['image',     0x20c,            0,             table,         true],
     ['table',     0x210,            table,         innerWord(15), true],
     ['trailer',   TYPE6_INNER + 8,  innerWord(3),  innerWord(4),  true],
+    ['extra',     TYPE6_INNER,      innerWord(16), innerWord(17), true],
     ['segment-a', TYPE6_INNER + 80, innerWord(18), innerWord(19), false],
     ['segment-b', TYPE6_INNER + 92, innerWord(21), innerWord(22), false],
   ];
 
   return regions
-    .filter(([, , offset, size]) => offset !== 0xffffffff && size !== 0xffffffff)
+    .filter(([name, storedAt, offset, size]) => {
+      if (offset === 0xffffffff || size === 0xffffffff) return false;
+      if (name === 'extra' && datBuf.readUInt32LE(storedAt) === 0xffffffff) return false;
+      return true;
+    })
     .map(([name, storedAt, offset, size, decoded]) => {
     const start = TYPE6_IMAGE + offset;
     if (start + size > datBuf.length) {
