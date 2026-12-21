@@ -2750,6 +2750,33 @@
       "support": "CFW-FULL",
       "verification": "100% Bit-for-Bit",
       "repo": "nikon-1-v1-firmware-tools"
+    },
+    {
+      "id": "canon-eos-550d",
+      "brand": "canon",
+      "group": "eos-fir",
+      "model": "EOS 550D / Rebel T2i / Kiss X4",
+      "soc": "DIGIC 4",
+      "firmware": [
+        "e8kr7109.fir",
+        "e8kr7110.FIR"
+      ],
+      "support": "READ-ONLY",
+      "verification": "Header `~sum32` MATCH (info/unpack — NO CFW)",
+      "repo": null
+    },
+    {
+      "id": "canon-eos-6d",
+      "brand": "canon",
+      "group": "eos-fir",
+      "model": "EOS 6D",
+      "soc": "DIGIC 5+",
+      "firmware": [
+        "6D000116.FIR"
+      ],
+      "support": "READ-ONLY",
+      "verification": "Header `~sum32` MATCH (info/unpack — NO CFW)",
+      "repo": null
     }
   ]
 }

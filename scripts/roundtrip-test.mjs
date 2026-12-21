@@ -126,6 +126,11 @@ const CASES = [
     file: 'brands/canon/550d/e8kr7110.FIR',
     mode: 'info-only',
   },
+  {
+    name: 'Canon EOS .FIR (6D v1.1.6)',
+    file: 'brands/canon/6d/6D000116.FIR',
+    mode: 'info-only',
+  },
 ];
 
 const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'ocf_roundtrip_'));

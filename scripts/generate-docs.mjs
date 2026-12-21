@@ -24,7 +24,7 @@ const CHECK_MODE = process.argv.includes('--check');
 
 const VALID_SUPPORT = new Set(['CFW-FULL', 'READ-ONLY', 'PLAINTEXT']);
 
-const BRAND_ORDER = ['lumix', 'leica', 'fujifilm', 'nikon'];
+const BRAND_ORDER = ['lumix', 'leica', 'fujifilm', 'nikon', 'canon'];
 
 const BRAND_META = {
   lumix: {
@@ -46,6 +46,11 @@ const BRAND_META = {
     title: 'Nikon',
     anchor: 'nikon',
     formats: '`.bin` (XOR + `nkpack`)',
+  },
+  canon: {
+    title: 'Canon',
+    anchor: 'canon',
+    formats: '`.FIR` (`0x120` header, `~sum32`, HMAC-SHA1)',
   },
 };
 
@@ -306,6 +311,24 @@ const GROUPS = {
         formatModelName(m),
         m.soc,
         formatContainer(m.container),
+        `\`${m.support}\``,
+        m.verification,
+        formatRepo(m.repo, owner),
+      ],
+    },
+  ],
+  canon: [
+    {
+      id: 'eos-fir',
+      title: 'Canon EOS — DIGIC <code>.FIR</code> Container',
+      subtitle: 'READ-ONLY (<code>0x120</code> header, <code>~sum32</code> verified, HMAC-SHA1)',
+      intro: 'These Canon EOS models use the `0x120`-byte DIGIC `.FIR` container with global `~sum32` checksum verification (`@0x20`), flasher/firmware HMAC-SHA1 blocks (`@0x68` / `@0x88`), and encrypted payloads (**READ-ONLY `info`/`unpack` — NO CFW**).',
+      columns: ['Model', 'SoC / CPU', 'Firmware Tested', 'Support Level', 'Verification', 'Companion Repo'],
+      align: [':---', ':---', ':---', ':---:', ':---', ':---'],
+      renderRow: (m, owner) => [
+        formatModelName(m),
+        m.soc,
+        formatFirmware(m.firmware),
         `\`${m.support}\``,
         m.verification,
         formatRepo(m.repo, owner),

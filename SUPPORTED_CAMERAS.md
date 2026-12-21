@@ -1,11 +1,11 @@
 <!-- AUTO-GENERATED FILE — DO NOT EDIT MANUALLY. -->
 <!-- Edit models.json and run: node scripts/generate-docs.mjs -->
 
-# Supported Cameras (213 Verified Models)
+# Supported Cameras (215 Verified Models)
 
-> **213 verified camera models** and **213 companion repositories** (with decrypted partitions/streams and Ghidra 12.2 C decompilations), generated automatically from [`models.json`](./models.json).
+> **215 verified camera models** and **213 companion repositories** (with decrypted partitions/streams and Ghidra 12.2 C decompilations), generated automatically from [`models.json`](./models.json).
 
-**Jump to Brand:** [Panasonic Lumix (106)](#panasonic-lumix) · [Leica (4)](#leica) · [Fujifilm (55)](#fujifilm) · [Nikon (48)](#nikon) · [← Back to README](./README.md)
+**Jump to Brand:** [Panasonic Lumix (106)](#panasonic-lumix) · [Leica (4)](#leica) · [Fujifilm (55)](#fujifilm) · [Nikon (48)](#nikon) · [Canon (2)](#canon) · [← Back to README](./README.md)
 
 | Brand | Verified Models | CFW-FULL | Read-Only | Plaintext `LENGTH=` | Companion Repos |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -13,6 +13,7 @@
 | [**Leica**](#leica) | 4 | 3 | 1 | 0 | 4 |
 | [**Fujifilm**](#fujifilm) | 55 | 29 | 19 | 7 | 55 |
 | [**Nikon**](#nikon) | 48 | 32 | 16 | 0 | 48 |
+| [**Canon**](#canon) | 2 | 0 | 2 | 0 | 0 |
 
 ---
 
@@ -393,5 +394,23 @@ These EXPEED 5/6/7 DSLR and Nikon Z models use the Gen 2 container (`0x20` heade
 | **Zfc** | EXPEED 6 (ARM) | Gen 2 (0x20 digest + XOR + `nkpack`) | `READ-ONLY` | CRC-16 Verified (Read-only — NO CFW) | [nikon-zfc-firmware-tools](https://github.com/ocf-archive/nikon-zfc-firmware-tools) |
 | **D6** | EXPEED 6 (ARM) | Gen 2 (0x20 digest + XOR + `nkpack`) | `READ-ONLY` | CRC-16 Verified (Read-only — NO CFW) | [nikon-d6-firmware-tools](https://github.com/ocf-archive/nikon-d6-firmware-tools) |
 | **Z7 II** | EXPEED 6 (ARM) | Gen 2 (0x20 digest + XOR + `nkpack`) | `READ-ONLY` | CRC-16 Verified (Read-only — NO CFW) | [nikon-z7ii-firmware-tools](https://github.com/ocf-archive/nikon-z7ii-firmware-tools) |
+
+</details>
+
+---
+
+## Canon
+
+**2 verified models** · 2 `Read-Only` · 0 companion repos
+
+<details open>
+<summary><strong>Canon EOS — DIGIC <code>.FIR</code> Container (2 models — READ-ONLY (<code>0x120</code> header, <code>~sum32</code> verified, HMAC-SHA1))</strong></summary>
+
+These Canon EOS models use the `0x120`-byte DIGIC `.FIR` container with global `~sum32` checksum verification (`@0x20`), flasher/firmware HMAC-SHA1 blocks (`@0x68` / `@0x88`), and encrypted payloads (**READ-ONLY `info`/`unpack` — NO CFW**).
+
+| Model | SoC / CPU | Firmware Tested | Support Level | Verification | Companion Repo |
+| :--- | :--- | :--- | :---: | :--- | :--- |
+| **EOS 550D / Rebel T2i / Kiss X4** | DIGIC 4 | `e8kr7109.fir`, `e8kr7110.FIR` | `READ-ONLY` | Header `~sum32` MATCH (info/unpack — NO CFW) | — |
+| **EOS 6D** | DIGIC 5+ | `6D000116.FIR` | `READ-ONLY` | Header `~sum32` MATCH (info/unpack — NO CFW) | — |
 
 </details>
