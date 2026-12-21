@@ -1,11 +1,11 @@
 <!-- AUTO-GENERATED FILE — DO NOT EDIT MANUALLY. -->
 <!-- Edit models.json and run: node scripts/generate-docs.mjs -->
 
-# Supported Cameras (215 Verified Models)
+# Supported Cameras (222 Verified Models)
 
-> **215 verified camera models** and **213 companion repositories** (with decrypted partitions/streams and Ghidra 12.2 C decompilations), generated automatically from [`models.json`](./models.json).
+> **222 verified camera models** and **220 companion repositories** (with decrypted partitions/streams and Ghidra 12.2 C decompilations), generated automatically from [`models.json`](./models.json).
 
-**Jump to Brand:** [Panasonic Lumix (106)](#panasonic-lumix) · [Leica (4)](#leica) · [Fujifilm (55)](#fujifilm) · [Nikon (48)](#nikon) · [Canon (2)](#canon) · [← Back to README](./README.md)
+**Jump to Brand:** [Panasonic Lumix (106)](#panasonic-lumix) · [Leica (4)](#leica) · [Fujifilm (55)](#fujifilm) · [Nikon (48)](#nikon) · [Canon (9)](#canon) · [← Back to README](./README.md)
 
 | Brand | Verified Models | CFW-FULL | Read-Only | Plaintext `LENGTH=` | Companion Repos |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -13,7 +13,7 @@
 | [**Leica**](#leica) | 4 | 3 | 1 | 0 | 4 |
 | [**Fujifilm**](#fujifilm) | 55 | 29 | 19 | 7 | 55 |
 | [**Nikon**](#nikon) | 48 | 32 | 16 | 0 | 48 |
-| [**Canon**](#canon) | 2 | 0 | 2 | 0 | 0 |
+| [**Canon**](#canon) | 9 | 0 | 9 | 0 | 7 |
 
 ---
 
@@ -401,10 +401,10 @@ These EXPEED 5/6/7 DSLR and Nikon Z models use the Gen 2 container (`0x20` heade
 
 ## Canon
 
-**2 verified models** · 2 `Read-Only` · 0 companion repos
+**9 verified models** · 9 `Read-Only` · 7 companion repos
 
 <details open>
-<summary><strong>Canon EOS — DIGIC <code>.FIR</code> Container (2 models — READ-ONLY (<code>0x120</code> header, <code>~sum32</code> verified, HMAC-SHA1))</strong></summary>
+<summary><strong>Canon EOS — DIGIC <code>.FIR</code> Container (9 models — READ-ONLY (<code>0x120</code> header, <code>~sum32</code> verified, HMAC-SHA1))</strong></summary>
 
 These Canon EOS models use the `0x120`-byte DIGIC `.FIR` container with global `~sum32` checksum verification (`@0x20`), flasher/firmware HMAC-SHA1 blocks (`@0x68` / `@0x88`), and encrypted payloads (**READ-ONLY `info`/`unpack` — NO CFW**).
 
@@ -412,5 +412,12 @@ These Canon EOS models use the `0x120`-byte DIGIC `.FIR` container with global `
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | **EOS 550D / Rebel T2i / Kiss X4** | DIGIC 4 | `e8kr7109.fir`, `e8kr7110.FIR` | `READ-ONLY` | Header `~sum32` MATCH (info/unpack — NO CFW) | — |
 | **EOS 6D** | DIGIC 5+ | `6D000116.FIR` | `READ-ONLY` | Header `~sum32` MATCH (info/unpack — NO CFW) | — |
+| **EOS-1D Mark III** | Dual DIGIC III | `1D300132.FIR` | `READ-ONLY` | v4-XOR updater decrypted (VxWorks, 16,440 Ghidra fns; main fw AES-128-CBC ROM key) | [canon-eos-1d-mark-iii-firmware-tools](https://github.com/ocf-archive/canon-eos-1d-mark-iii-firmware-tools) |
+| **EOS-1D Mark IV** | Dual DIGIC 4 | `1D400115.FIR` | `READ-ONLY` | v4-XOR updater decrypted (DryOS, 16,137 Ghidra fns; main fw AES-128-CBC ROM key) | [canon-eos-1d-mark-iv-firmware-tools](https://github.com/ocf-archive/canon-eos-1d-mark-iv-firmware-tools) |
+| **EOS-1Ds Mark III** | Dual DIGIC III | `1DS30123.FIR` | `READ-ONLY` | v4-XOR updater decrypted (VxWorks, 16,925 Ghidra fns; main fw AES-128-CBC ROM key) | [canon-eos-1ds-mark-iii-firmware-tools](https://github.com/ocf-archive/canon-eos-1ds-mark-iii-firmware-tools) |
+| **EOS 500D / Rebel T1i / Kiss X3** | DIGIC 4 | `E7KR6112.FIR` | `READ-ONLY` | v4-XOR updater decrypted (DryOS, 13,581 Ghidra fns; main fw AES-128-CBC ROM key) | [canon-eos-500d-firmware-tools](https://github.com/ocf-archive/canon-eos-500d-firmware-tools) |
+| **EOS 50D** | DIGIC 4 | `50D00109.FIR` | `READ-ONLY` | v4-XOR updater decrypted (DryOS, 14,373 Ghidra fns; main fw AES-128-CBC ROM key) | [canon-eos-50d-firmware-tools](https://github.com/ocf-archive/canon-eos-50d-firmware-tools) |
+| **EOS 5D Mark II** | DIGIC 4 | `5D200212.FIR` | `READ-ONLY` | v4-XOR updater decrypted (DryOS, 16,117 Ghidra fns; main fw AES-128-CBC ROM key) | [canon-eos-5d-mark-ii-firmware-tools](https://github.com/ocf-archive/canon-eos-5d-mark-ii-firmware-tools) |
+| **EOS 7D** | Dual DIGIC 4 | `7D000206.FIR` | `READ-ONLY` | v4-XOR updater decrypted (DryOS, 16,955 Ghidra fns; main fw AES-128-CBC ROM key) | [canon-eos-7d-firmware-tools](https://github.com/ocf-archive/canon-eos-7d-firmware-tools) |
 
 </details>

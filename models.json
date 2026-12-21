@@ -2780,6 +2780,104 @@
       "verification": "Header `~sum32` MATCH (info/unpack — NO CFW)",
       "repo": null,
       "modelCode": "0x80000302"
+    },
+    {
+      "id": "canon-eos-1d-mark-iii",
+      "brand": "canon",
+      "group": "eos-fir",
+      "model": "EOS-1D Mark III",
+      "soc": "Dual DIGIC III",
+      "firmware": [
+        "1D300132.FIR"
+      ],
+      "support": "READ-ONLY",
+      "verification": "v4-XOR updater decrypted (VxWorks, 16,440 Ghidra fns; main fw AES-128-CBC ROM key)",
+      "repo": "canon-eos-1d-mark-iii-firmware-tools",
+      "modelCode": "0x80000169"
+    },
+    {
+      "id": "canon-eos-1d-mark-iv",
+      "brand": "canon",
+      "group": "eos-fir",
+      "model": "EOS-1D Mark IV",
+      "soc": "Dual DIGIC 4",
+      "firmware": [
+        "1D400115.FIR"
+      ],
+      "support": "READ-ONLY",
+      "verification": "v4-XOR updater decrypted (DryOS, 16,137 Ghidra fns; main fw AES-128-CBC ROM key)",
+      "repo": "canon-eos-1d-mark-iv-firmware-tools",
+      "modelCode": "0x80000281"
+    },
+    {
+      "id": "canon-eos-1ds-mark-iii",
+      "brand": "canon",
+      "group": "eos-fir",
+      "model": "EOS-1Ds Mark III",
+      "soc": "Dual DIGIC III",
+      "firmware": [
+        "1DS30123.FIR"
+      ],
+      "support": "READ-ONLY",
+      "verification": "v4-XOR updater decrypted (VxWorks, 16,925 Ghidra fns; main fw AES-128-CBC ROM key)",
+      "repo": "canon-eos-1ds-mark-iii-firmware-tools",
+      "modelCode": "0x80000215"
+    },
+    {
+      "id": "canon-eos-500d",
+      "brand": "canon",
+      "group": "eos-fir",
+      "model": "EOS 500D / Rebel T1i / Kiss X3",
+      "soc": "DIGIC 4",
+      "firmware": [
+        "E7KR6112.FIR"
+      ],
+      "support": "READ-ONLY",
+      "verification": "v4-XOR updater decrypted (DryOS, 13,581 Ghidra fns; main fw AES-128-CBC ROM key)",
+      "repo": "canon-eos-500d-firmware-tools",
+      "modelCode": "0x80000252"
+    },
+    {
+      "id": "canon-eos-50d",
+      "brand": "canon",
+      "group": "eos-fir",
+      "model": "EOS 50D",
+      "soc": "DIGIC 4",
+      "firmware": [
+        "50D00109.FIR"
+      ],
+      "support": "READ-ONLY",
+      "verification": "v4-XOR updater decrypted (DryOS, 14,373 Ghidra fns; main fw AES-128-CBC ROM key)",
+      "repo": "canon-eos-50d-firmware-tools",
+      "modelCode": "0x80000261"
+    },
+    {
+      "id": "canon-eos-5d-mark-ii",
+      "brand": "canon",
+      "group": "eos-fir",
+      "model": "EOS 5D Mark II",
+      "soc": "DIGIC 4",
+      "firmware": [
+        "5D200212.FIR"
+      ],
+      "support": "READ-ONLY",
+      "verification": "v4-XOR updater decrypted (DryOS, 16,117 Ghidra fns; main fw AES-128-CBC ROM key)",
+      "repo": "canon-eos-5d-mark-ii-firmware-tools",
+      "modelCode": "0x80000218"
+    },
+    {
+      "id": "canon-eos-7d",
+      "brand": "canon",
+      "group": "eos-fir",
+      "model": "EOS 7D",
+      "soc": "Dual DIGIC 4",
+      "firmware": [
+        "7D000206.FIR"
+      ],
+      "support": "READ-ONLY",
+      "verification": "v4-XOR updater decrypted (DryOS, 16,955 Ghidra fns; main fw AES-128-CBC ROM key)",
+      "repo": "canon-eos-7d-firmware-tools",
+      "modelCode": "0x80000250"
     }
   ]
 }
