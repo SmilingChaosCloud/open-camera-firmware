@@ -1,15 +1,15 @@
 <!-- AUTO-GENERATED FILE — DO NOT EDIT MANUALLY. -->
 <!-- Edit models.json and run: node scripts/generate-docs.mjs -->
 
-# Supported Cameras (212 Verified Models)
+# Supported Cameras (213 Verified Models)
 
-> **212 verified camera models** and **212 companion repositories** (with decrypted partitions/streams and Ghidra 12.2 C decompilations), generated automatically from [`models.json`](./models.json).
+> **213 verified camera models** and **212 companion repositories** (with decrypted partitions/streams and Ghidra 12.2 C decompilations), generated automatically from [`models.json`](./models.json).
 
-**Jump to Brand:** [Panasonic Lumix (105)](#panasonic-lumix) · [Leica (4)](#leica) · [Fujifilm (55)](#fujifilm) · [Nikon (48)](#nikon) · [← Back to README](./README.md)
+**Jump to Brand:** [Panasonic Lumix (106)](#panasonic-lumix) · [Leica (4)](#leica) · [Fujifilm (55)](#fujifilm) · [Nikon (48)](#nikon) · [← Back to README](./README.md)
 
 | Brand | Verified Models | CFW-FULL | Read-Only | Plaintext `LENGTH=` | Companion Repos |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| [**Panasonic Lumix**](#panasonic-lumix) | 105 | 45 | 60 | 0 | 105 |
+| [**Panasonic Lumix**](#panasonic-lumix) | 106 | 45 | 61 | 0 | 105 |
 | [**Leica**](#leica) | 4 | 3 | 1 | 0 | 4 |
 | [**Fujifilm**](#fujifilm) | 55 | 29 | 19 | 7 | 55 |
 | [**Nikon**](#nikon) | 48 | 32 | 16 | 0 | 48 |
@@ -18,7 +18,7 @@
 
 ## Panasonic Lumix
 
-**105 verified models** · 45 `CFW-FULL` · 60 `Read-Only` · 105 companion repos
+**106 verified models** · 45 `CFW-FULL` · 61 `Read-Only` · 105 companion repos
 
 <details open>
 <summary><strong>Micro Four Thirds — M4/3 (9 models — <code>encMode=2</code> AES-128-CBC &amp; Raw 34-byte Framed)</strong></summary>
@@ -115,7 +115,7 @@
 </details>
 
 <details open>
-<summary><strong>Partial Support — <code>encMode=3 / hashMode=3</code> Read-Only, NO CFW (45 models — 5-round AES-128-CBC decryption, ECDSA P-256 protected)</strong></summary>
+<summary><strong>Partial Support — <code>encMode=3 / hashMode=3</code> Read-Only, NO CFW (46 models — 5-round AES-128-CBC decryption, ECDSA P-256 protected)</strong></summary>
 
 `open-camera-firmware.mjs` (`info` and `unpack`) verifies the outer CRC-32 (`@0x040`) and parses the unencrypted container header (`"panasonic"` @ `0x200`, 64-byte **ECDSA P-256** signature @ `0x220`, inner `UPD\0` @ `0x2A0`, and 92-byte partition entries @ `0x2EC` containing each partition's 32-byte plaintext `SHA-256` and 16-byte `IV`).
 
@@ -129,6 +129,7 @@ Keys indexed in [`keys.json`](./keys.json) (currently **DMC-GM1**, **DMC-GM5**) 
 
 | Model | Firmware Tested | Partitions | Support Level | Companion Repo |
 | :--- | :--- | :--- | :--- | :--- |
+| **DMC-G6** | `G6___V12.bin` | 6 (0 plain/sparse, 6 encrypted) | Partial (Read-only `info`/`unpack` — NO CFW) | — |
 | **DMC-GM1** | `GM1__V11.bin` | 6 partitions (decrypted via `keys.json`) | Read-only (`info`/`unpack`, 6/6 SHA-256 verified — NO CFW) | [lumix-gm1-firmware-tools](https://github.com/iampaulc/lumix-gm1-firmware-tools) |
 | **DMC-GM5** | `GM5__V11.bin` | 8 partitions (decrypted via `keys.json`) | Read-only (`info`/`unpack`, 8/8 SHA-256 verified — NO CFW) | [lumix-gm5-firmware-tools](https://github.com/iampaulc/lumix-gm5-firmware-tools) |
 | **DMC-GX80 / DMC-GX85 / DMC-GX7MK2** *(ARMv7)* | `GX80_V13.bin` | 25 (4 plain/sparse, 21 encrypted) | Read-only (`info`/`unpack`, 21/21 SHA-256 verified with `--key` — NO CFW) | [lumix-gx80-firmware-tools](https://github.com/iampaulc/lumix-gx80-firmware-tools) |

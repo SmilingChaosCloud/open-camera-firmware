@@ -660,6 +660,19 @@
       "repo": "lumix-s1-firmware-tools"
     },
     {
+      "id": "lumix-dmc-g6",
+      "brand": "lumix",
+      "group": "encmode3",
+      "model": "DMC-G6",
+      "firmware": [
+        "G6___V12.bin"
+      ],
+      "partitions": "6 (0 plain/sparse, 6 encrypted)",
+      "support": "READ-ONLY",
+      "verification": "Partial (Read-only `info`/`unpack` — NO CFW)",
+      "repo": null
+    },
+    {
       "id": "lumix-dmc-gm1",
       "brand": "lumix",
       "group": "encmode3",
