@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import * as lumix from './lumix.mjs';
+import { crc32U32 } from '../lib/utils.mjs';
 
 export const brand = 'leica';
 
@@ -32,17 +33,6 @@ function xorFf(buf) {
   return out;
 }
 
-function crc32(buf) {
-  let crc = 0xffffffff;
-  for (let i = 0; i < buf.length; i++) {
-    crc ^= buf[i];
-    for (let j = 0; j < 8; j++) {
-      crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
-    }
-  }
-  return (crc ^ 0xffffffff) >>> 0;
-}
-
 export function parseQuf(rawBuf) {
   if (!isQufBuffer(rawBuf)) {
     throw new Error('Not a valid .quf (XOR 0xFF UPD\\x00) file');
@@ -53,7 +43,7 @@ export function parseQuf(rawBuf) {
   const payloadSize = dec.readUInt32LE(0x003c);
   const expectedCrc32 = dec.readUInt32LE(0x0040);
   const payload = dec.subarray(payloadOff, payloadOff + payloadSize);
-  const actualCrc32 = crc32(payload);
+  const actualCrc32 = crc32U32(payload);
 
   const vendor = dec.subarray(0x0200, 0x0220).toString('ascii').replace(/\0.*$/, '');
   const baseOff = dec.readUInt32LE(0x02e0);

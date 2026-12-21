@@ -1857,7 +1857,8 @@
       "container": "Gen 2 (0x20 digest + XOR + nkpack)",
       "support": "CFW-FULL",
       "verification": "100% Bit-for-Bit (SHA-1 plaintext || K8)",
-      "repo": "nikon-d5600-firmware-tools"
+      "repo": "nikon-d5600-firmware-tools",
+      "modelCode": "1530"
     },
     {
       "id": "nikon-d7500",
@@ -2763,7 +2764,8 @@
       ],
       "support": "READ-ONLY",
       "verification": "Header `~sum32` MATCH (info/unpack — NO CFW)",
-      "repo": null
+      "repo": null,
+      "modelCode": "0x80000270"
     },
     {
       "id": "canon-eos-6d",
@@ -2776,7 +2778,8 @@
       ],
       "support": "READ-ONLY",
       "verification": "Header `~sum32` MATCH (info/unpack — NO CFW)",
-      "repo": null
+      "repo": null,
+      "modelCode": "0x80000302"
     }
   ]
 }

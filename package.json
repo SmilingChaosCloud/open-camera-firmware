@@ -1,25 +1,27 @@
 {
   "name": "open-camera-firmware",
   "version": "2.0.0",
-  "description": "Modular zero-dependency CLI to inspect, decrypt, unpack, repack, and re-sign camera firmwares (Panasonic Lumix, Leica, Fujifilm).",
+  "description": "Modular zero-dependency CLI to inspect, decrypt, unpack, repack, and re-sign camera firmwares (Panasonic Lumix, Leica, Fujifilm, Nikon, Canon).",
   "type": "module",
   "main": "open-camera-firmware.mjs",
   "bin": {
-    "open-camera-firmware": "./open-camera-firmware.mjs",
-    "lumix-fw": "./lumix_fw_tool.mjs"
+    "open-camera-firmware": "./open-camera-firmware.mjs"
   },
   "engines": {
     "node": ">=18.0.0"
   },
   "scripts": {
     "docs": "node scripts/generate-docs.mjs",
-    "docs:check": "node scripts/generate-docs.mjs --check"
+    "docs:check": "node scripts/generate-docs.mjs --check",
+    "test": "node scripts/roundtrip-test.mjs"
   },
   "keywords": [
     "panasonic",
     "lumix",
     "leica",
     "fujifilm",
+    "nikon",
+    "canon",
     "firmware",
     "reverse-engineering",
     "mn10300",

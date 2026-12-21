@@ -1,6 +1,13 @@
 {
   "_comment": "General per-model key catalog for open-camera-firmware. Keys are looked up automatically by brand, mode, and modelId when --key is not supplied.",
   "lumix": {
+    "encMode2": {
+      "GH2": "90b43b5ce34c6e667fb28376b5fa5c27",
+      "GF2": "4b8ba02b85110dcec98b591f5528fbc2",
+      "GF3": "3f7e85394912a4d81247c9af4e20ce81",
+      "G3": "e686c04a4336f0bf23fd56f925ee553e",
+      "GX1": "e4252eb939691d4af1084995691e6151"
+    },
     "encMode3": {
       "GM1": "350481b566d22d5b89dc46775e644622",
       "GM5": "f630c6cfad87f78031327ba55193fa4c",

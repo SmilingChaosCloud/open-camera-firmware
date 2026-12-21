@@ -1,41 +1,21 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { sha256Hex, md5Buf, md5Hex, crc32U32, shannonEntropy } from '../lib/utils.mjs';
+import { sha256Hex, md5Buf, md5Hex, crc32U32, shannonEntropy, lookupCatalogKey } from '../lib/utils.mjs';
 
 export const brand = 'lumix';
 
 export const DEFAULT_KEY_HEX = '0c9ef8efe6cd114f1f441e3e6735c285';
 
-// Per-model AES-128-CBC keys for Panasonic UPD encMode=2 (Micro Four Thirds Venus Engine FHD/HD II)
-export const ENC2_MODEL_KEYS = {
-  GH2: '90b43b5ce34c6e667fb28376b5fa5c27',
-  GF2: '4b8ba02b85110dcec98b591f5528fbc2',
-  GF3: '3f7e85394912a4d81247c9af4e20ce81',
-  G3:  'e686c04a4336f0bf23fd56f925ee553e',
-  GX1: 'e4252eb939691d4af1084995691e6151',
-};
-
 export function resolveEnc2Key(modelId, explicitKeyHex) {
   if (explicitKeyHex && explicitKeyHex !== DEFAULT_KEY_HEX) {
     return Buffer.from(explicitKeyHex.replace(/^0x/i, '').trim(), 'hex');
   }
-  const keyHex = ENC2_MODEL_KEYS[modelId.toUpperCase()];
+  const keyHex = lookupCatalogKey('lumix', 'encMode2', modelId);
   if (!keyHex) {
-    throw new Error(`No built-in encMode=2 AES-128 key for model "${modelId}". Supply --key <32-hex>.`);
+    throw new Error(`No encMode=2 AES-128 key for model "${modelId}" in keys.json. Supply --key <32-hex>.`);
   }
   return Buffer.from(keyHex, 'hex');
-}
-
-function lookupCatalogKey(brandName, mode, modelId) {
-  if (!modelId) return null;
-  try {
-    const catalogPath = new URL('../keys.json', import.meta.url);
-    const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
-    return catalog?.[brandName]?.[mode]?.[modelId.toUpperCase()] ?? null;
-  } catch {
-    return null;
-  }
 }
 
 // Reduced-round AES-128-CBC (5 rounds) for encMode=3 partition decryption (user-supplied --key)

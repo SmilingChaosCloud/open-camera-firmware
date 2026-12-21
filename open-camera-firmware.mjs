@@ -65,7 +65,7 @@ export function main(argv = process.argv) {
     console.log('  Fujifilm      : info, decrypt, unpack, verify, reseal');
     console.log('  Nikon         : info, decrypt, encrypt, unpack, repack, wrap-elf');
     console.log('                  Gen 2 decrypt/encrypt round-trip the container. K8 comes from keys.json; --key <16-hex> overrides it.');
-    console.log('  Canon         : info, unpack (Read-Only EOS .FIR header & checksum verification)');
+    console.log('  Canon         : info, unpack, decrypt (Read-Only EOS .FIR; decrypt only on publicly documented v4-XOR updaters)');
     process.exit(0);
   }
 
@@ -78,7 +78,7 @@ export function main(argv = process.argv) {
   const explicitKeyHex = getFlag(argv, '--key');
   const opts = {
     explicitKeyHex,
-    keyHex: explicitKeyHex || lumix.DEFAULT_KEY_HEX,
+    keyHex: explicitKeyHex || undefined,
     version: getFlag(argv, '--version'),
     rev: getFlag(argv, '--rev'),
   };
