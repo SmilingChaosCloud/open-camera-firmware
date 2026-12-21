@@ -670,7 +670,7 @@
       "partitions": "6 (0 plain/sparse, 6 encrypted)",
       "support": "READ-ONLY",
       "verification": "Partial (Read-only `info`/`unpack` — NO CFW)",
-      "repo": null
+      "repo": "lumix-g6-firmware-tools"
     },
     {
       "id": "lumix-dmc-gm1",
