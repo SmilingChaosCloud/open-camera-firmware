@@ -116,6 +116,16 @@ const CASES = [
     mode: 'nikon-gen2-roundtrip',
     key: '6fa0738be53a7de7',
   },
+  {
+    name: 'Canon EOS .FIR (550D v1.0.9)',
+    file: 'brands/canon/550d/e8kr7109.fir',
+    mode: 'info-only',
+  },
+  {
+    name: 'Canon EOS .FIR (550D v1.1.0)',
+    file: 'brands/canon/550d/e8kr7110.FIR',
+    mode: 'info-only',
+  },
 ];
 
 const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'ocf_roundtrip_'));

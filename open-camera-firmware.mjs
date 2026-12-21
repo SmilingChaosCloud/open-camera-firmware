@@ -6,6 +6,8 @@
  *   - Panasonic Lumix (brands/lumix.mjs)  : UPD Mode 1/2/3 + Legacy M4/3
  *   - Leica           (brands/leica.mjs)  : Panasonic-OEM Leica UPD (D-LUX, V-LUX, C-LUX)
  *   - Fujifilm        (brands/fujifilm.mjs): .DAT Type 4/5/6/8 (XOR 0xFF, LZSS Method-4, Type-6 ~sum)
+ *   - Nikon           (brands/nikon.mjs)   : DSLR Gen 1/2 + Nikon 1
+ *   - Canon           (brands/canon.mjs)   : EOS .FIR (Read-Only info/unpack, ~sum32 verification)
  */
 
 import fs from 'node:fs';
@@ -14,10 +16,11 @@ import * as lumix from './brands/lumix.mjs';
 import * as leica from './brands/leica.mjs';
 import * as fujifilm from './brands/fujifilm.mjs';
 import * as nikon from './brands/nikon.mjs';
+import * as canon from './brands/canon.mjs';
 
-const BRANDS = { lumix, leica, fujifilm, nikon };
-// Detection order: Leica before Lumix (Leica uses UPD\0 with Leica model IDs)
-const DETECT_ORDER = [leica, lumix, fujifilm, nikon];
+const BRANDS = { lumix, leica, fujifilm, nikon, canon };
+// Detection order: Canon & Leica before Lumix (Canon checks strict EOS .FIR header, Leica uses UPD\0 with Leica model IDs)
+const DETECT_ORDER = [canon, leica, lumix, fujifilm, nikon];
 
 function detectBrand(filePath, explicitBrand) {
   if (explicitBrand) {
@@ -55,13 +58,14 @@ export function main(argv = process.argv) {
   }
   const [cmd, a1, a2, a3] = posArgs;
   if (!cmd || cmd === '--help' || cmd === '-h') {
-    console.log('Usage: node open-camera-firmware.mjs <command> [args...] [--brand lumix|leica|fujifilm|nikon] [--version X.YY] [--rev <num|0xHex>] [--key <hex>]');
+    console.log('Usage: node open-camera-firmware.mjs <command> [args...] [--brand lumix|leica|fujifilm|nikon|canon] [--version X.YY] [--rev <num|0xHex>] [--key <hex>]');
     console.log('');
     console.log('Commands:');
     console.log('  Lumix / Leica : info, decrypt, encrypt, unpack, repack, wrap-elf, scan');
     console.log('  Fujifilm      : info, decrypt, unpack, verify, reseal');
     console.log('  Nikon         : info, decrypt, encrypt, unpack, repack, wrap-elf');
     console.log('                  Gen 2 decrypt/encrypt round-trip the container. K8 comes from keys.json; --key <16-hex> overrides it.');
+    console.log('  Canon         : info, unpack (Read-Only EOS .FIR header & checksum verification)');
     process.exit(0);
   }
 
